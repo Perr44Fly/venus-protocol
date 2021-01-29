@@ -65,4 +65,36 @@ contract ComptrollerScenario is Comptroller {
     function unlist(VToken vToken) public {
         markets[address(vToken)].isListed = false;
     }
+
+    /**
+     * @notice Recalculate and update XVS speeds for all XVS markets
+     */
+    function refreshVenusSpeeds() public {
+        VToken[] memory allMarkets_ = allMarkets;
+
+        for (uint i = 0; i < allMarkets_.length; i++) {
+            VToken vToken = allMarkets_[i];
+            Exp memory borrowIndex = Exp({mantissa: vToken.borrowIndex()});
+            updateVenusSupplyIndex(address(vToken));
+            updateVenusBorrowIndex(address(vToken), borrowIndex);
+        }
+
+        Exp memory totalUtility = Exp({mantissa: 0});
+        Exp[] memory utilities = new Exp[](allMarkets_.length);
+        for (uint i = 0; i < allMarkets_.length; i++) {
+            VToken vToken = allMarkets_[i];
+            if (venusSpeeds[address(vToken)] > 0) {
+                Exp memory assetPrice = Exp({mantissa: oracle.getUnderlyingPrice(vToken)});
+                Exp memory utility = mul_(assetPrice, vToken.totalBorrows());
+                utilities[i] = utility;
+                totalUtility = add_(totalUtility, utility);
+            }
+        }
+
+        for (uint i = 0; i < allMarkets_.length; i++) {
+            VToken vToken = allMarkets[i];
+            uint newSpeed = totalUtility.mantissa > 0 ? mul_(venusRate, div_(utilities[i], totalUtility)) : 0;
+            setVenusSpeedInternal(vToken, newSpeed);
+        }
+    }
 }
