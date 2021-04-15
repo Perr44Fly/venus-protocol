@@ -22,6 +22,8 @@ const mintAmount = bnbUnsigned(10e4);
 const mintTokens = mintAmount.div(exchangeRate);
 const redeemTokens = bnbUnsigned(10e3);
 const redeemAmount = redeemTokens.mul(exchangeRate);
+const redeemedAmount = redeemAmount.mul(bnbUnsigned(9999e14)).div(bnbUnsigned(1e18));
+const feeAmount = redeemAmount.mul(bnbUnsigned(1e14)).div(bnbUnsigned(1e18));
 
 async function preMint(vToken, minter, mintAmount, mintTokens, exchangeRate) {
   await preApprove(vToken, minter, mintAmount);
@@ -57,11 +59,11 @@ async function redeemFreshAmount(vToken, redeemer, redeemTokens, redeemAmount) {
 }
 
 describe('VToken', function () {
-  let root, minter, redeemer, accounts;
+  let root, minter, redeemer, user1, devFee, accounts;
   let vToken;
   beforeEach(async () => {
-    [root, minter, redeemer, ...accounts] = saddle.accounts;
-    vToken = await makeVToken({comptrollerOpts: {kind: 'bool'}, exchangeRate});
+    [root, minter, redeemer, user1, devFee, ...accounts] = saddle.accounts;
+    vToken = await makeVToken({comptrollerOpts: {kind: 'boolFee'}, exchangeRate});
   });
 
   describe('mintFresh', () => {
@@ -227,16 +229,21 @@ describe('VToken', function () {
         expect(result).toSucceed();
         expect(result).toHaveLog('Redeem', {
           redeemer,
-          redeemAmount: redeemAmount.toString(),
+          redeemAmount: redeemedAmount.toString(),
           redeemTokens: redeemTokens.toString()
         });
-        expect(result).toHaveLog(['Transfer', 1], {
+        expect(result).toHaveLog('RedeemFee', {
+          redeemer,
+          feeAmount: feeAmount.toString(),
+          redeemTokens: redeemTokens.toString()
+        });
+        expect(result).toHaveLog(['Transfer', 2], {
           from: redeemer,
           to: vToken._address,
           amount: redeemTokens.toString()
         });
         expect(afterBalances).toEqual(await adjustBalances(beforeBalances, [
-          [vToken, redeemer, 'cash', redeemAmount],
+          [vToken, redeemer, 'cash', redeemedAmount],
           [vToken, redeemer, 'tokens', -redeemTokens],
           [vToken, 'cash', -redeemAmount],
           [vToken, 'tokens', -redeemTokens]
@@ -266,7 +273,7 @@ describe('VToken', function () {
       ).toSucceed();
       expect(await quickRedeem(vToken, redeemer, redeemTokens, {exchangeRate})).toSucceed();
       expect(redeemAmount).not.toEqualNumber(0);
-      expect(await balanceOf(vToken.underlying, redeemer)).toEqualNumber(redeemAmount);
+      expect(await balanceOf(vToken.underlying, redeemer)).toEqualNumber(redeemedAmount);
     });
 
     it("returns success from redeemFresh and redeems the right amount of underlying", async () => {
@@ -277,7 +284,8 @@ describe('VToken', function () {
         await quickRedeemUnderlying(vToken, redeemer, redeemAmount, {exchangeRate})
       ).toSucceed();
       expect(redeemAmount).not.toEqualNumber(0);
-      expect(await balanceOf(vToken.underlying, redeemer)).toEqualNumber(redeemAmount);
+      expect(await balanceOf(vToken.underlying, redeemer)).toEqualNumber(redeemedAmount);
+      expect(await balanceOf(vToken.underlying, devFee)).toEqualNumber(feeAmount);
     });
 
     it("emits an AccrueInterest event", async () => {
