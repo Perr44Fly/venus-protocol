@@ -3,6 +3,15 @@ pragma solidity ^0.5.16;
 import "../../Comptroller/ComptrollerInterface.sol";
 import "../../InterestRateModels/InterestRateModel.sol";
 
+interface IProtocolShareReserve {
+    enum IncomeType {
+        SPREAD,
+        LIQUIDATION
+    }
+
+    function updateAssetsState(address comptroller, address asset, IncomeType kind) external;
+}
+
 contract VTokenStorageV2 {
     /**
      * @notice Container for borrow balance information
@@ -126,6 +135,21 @@ contract VTokenStorageV2 {
     address public implementation;
 
     /**
+     * @notice delta block after which reserves will be reduced
+     */
+    uint public reduceReservesBlockDelta;
+
+    /**
+     * @notice last block number at which reserves were reduced
+     */
+    uint public reduceReservesBlockNumber;
+
+    /**
+     * @notice address of protocol share reserve contract
+     */
+    address payable public protocolShareReserve;
+
+    /**
      * @dev This empty reserved space is put in place to allow future versions to add new
      * variables without shifting down storage in the inheritance chain.
      * See https://docs.openzeppelin.com/contracts/4.x/upgradeable#storage_gaps
@@ -233,6 +257,16 @@ contract VTokenInterfaceV2 {
      * @notice EIP20 Approval event
      */
     event Approval(address indexed owner, address indexed spender, uint amount);
+
+    /**
+     * @notice Event emitted when block delta for reduce reserves get updated
+     */
+    event NewReduceReservesBlockDelta(uint256 oldReduceReservesBlockDelta, uint256 newReduceReservesBlockDelta);
+
+    /**
+     * @notice Event emitted when address of ProtocolShareReserve contract get updated
+     */
+    event NewProtocolShareReserve(address indexed oldProtocolShareReserve, address indexed newProtocolShareReserve);
 
     /**
      * @notice Failure event
