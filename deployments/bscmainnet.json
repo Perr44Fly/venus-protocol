@@ -20329,6 +20329,11 @@
         },
         {
           "inputs": [],
+          "name": "InvalidBlocksPerYear",
+          "type": "error"
+        },
+        {
+          "inputs": [],
           "name": "InvalidCaller",
           "type": "error"
         },
@@ -20346,6 +20351,11 @@
             }
           ],
           "name": "InvalidDistributionSpeed",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "InvalidTimeBasedConfiguration",
           "type": "error"
         },
         {
@@ -20715,7 +20725,20 @@
         },
         {
           "inputs": [],
-          "name": "getBlockNumber",
+          "name": "blocksOrSecondsPerYear",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "getBlockNumberOrTimestamp",
           "outputs": [
             {
               "internalType": "uint256",
@@ -20792,6 +20815,38 @@
           "type": "function"
         },
         {
+          "inputs": [],
+          "name": "isTimeBased",
+          "outputs": [
+            {
+              "internalType": "bool",
+              "name": "",
+              "type": "bool"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "token_",
+              "type": "address"
+            }
+          ],
+          "name": "lastAccruedBlock",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
           "inputs": [
             {
               "internalType": "address",
@@ -20799,7 +20854,7 @@
               "type": "address"
             }
           ],
-          "name": "lastAccruedBlock",
+          "name": "lastAccruedBlockOrSecond",
           "outputs": [
             {
               "internalType": "uint256",
@@ -21101,10 +21156,21 @@
       ]
     },
     "PrimeLiquidityProvider_Implementation": {
-      "address": "0xf0361f9B3dcCa728603be2aBf15D1Ec106d43D51",
+      "address": "0x208068AE8A619FCc851659791659B1aA40d796dA",
       "abi": [
         {
-          "inputs": [],
+          "inputs": [
+            {
+              "internalType": "bool",
+              "name": "_timeBased",
+              "type": "bool"
+            },
+            {
+              "internalType": "uint256",
+              "name": "_blocksPerYear",
+              "type": "uint256"
+            }
+          ],
           "stateMutability": "nonpayable",
           "type": "constructor"
         },
@@ -21141,6 +21207,11 @@
         },
         {
           "inputs": [],
+          "name": "InvalidBlocksPerYear",
+          "type": "error"
+        },
+        {
+          "inputs": [],
           "name": "InvalidCaller",
           "type": "error"
         },
@@ -21158,6 +21229,11 @@
             }
           ],
           "name": "InvalidDistributionSpeed",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "InvalidTimeBasedConfiguration",
           "type": "error"
         },
         {
@@ -21527,7 +21603,20 @@
         },
         {
           "inputs": [],
-          "name": "getBlockNumber",
+          "name": "blocksOrSecondsPerYear",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "getBlockNumberOrTimestamp",
           "outputs": [
             {
               "internalType": "uint256",
@@ -21604,6 +21693,38 @@
           "type": "function"
         },
         {
+          "inputs": [],
+          "name": "isTimeBased",
+          "outputs": [
+            {
+              "internalType": "bool",
+              "name": "",
+              "type": "bool"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "token_",
+              "type": "address"
+            }
+          ],
+          "name": "lastAccruedBlock",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
           "inputs": [
             {
               "internalType": "address",
@@ -21611,7 +21732,7 @@
               "type": "address"
             }
           ],
-          "name": "lastAccruedBlock",
+          "name": "lastAccruedBlockOrSecond",
           "outputs": [
             {
               "internalType": "uint256",
@@ -21842,7 +21963,7 @@
           "inputs": [
             {
               "internalType": "address",
-              "name": "",
+              "name": "token_",
               "type": "address"
             }
           ],
