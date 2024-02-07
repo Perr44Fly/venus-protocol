@@ -12269,7 +12269,7 @@
       ]
     },
     "Liquidator": {
-      "address": "0x0870793286aaDA55D39CE7f82fb2766e8004cF43",
+      "address": "0x0870793286aada55d39ce7f82fb2766e8004cf43",
       "abi": [
         {
           "inputs": [
@@ -13663,7 +13663,7 @@
       ]
     },
     "Liquidator_Proxy": {
-      "address": "0x0870793286aaDA55D39CE7f82fb2766e8004cF43",
+      "address": "0x0870793286aada55d39ce7f82fb2766e8004cf43",
       "abi": [
         {
           "inputs": [
