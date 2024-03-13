@@ -48429,12 +48429,27 @@
       ]
     },
     "VenusLens": {
-      "address": "0xfB0f09dB330dC842a6637BfB959209424BbFE8C7",
+      "address": "0xe4C455cBf870A86399043B8A36A669FfA1583e95",
       "abi": [
         {
           "constant": true,
           "inputs": [],
           "name": "BLOCKS_PER_DAY",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "payable": false,
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "constant": true,
+          "inputs": [],
+          "name": "VTOKEN_ACTIONS",
           "outputs": [
             {
               "internalType": "uint256",
@@ -48513,152 +48528,6 @@
           ],
           "payable": false,
           "stateMutability": "nonpayable",
-          "type": "function"
-        },
-        {
-          "constant": true,
-          "inputs": [
-            {
-              "internalType": "contract GovernorAlpha",
-              "name": "governor",
-              "type": "address"
-            },
-            {
-              "internalType": "uint256[]",
-              "name": "proposalIds",
-              "type": "uint256[]"
-            }
-          ],
-          "name": "getGovProposals",
-          "outputs": [
-            {
-              "components": [
-                {
-                  "internalType": "uint256",
-                  "name": "proposalId",
-                  "type": "uint256"
-                },
-                {
-                  "internalType": "address",
-                  "name": "proposer",
-                  "type": "address"
-                },
-                {
-                  "internalType": "uint256",
-                  "name": "eta",
-                  "type": "uint256"
-                },
-                {
-                  "internalType": "address[]",
-                  "name": "targets",
-                  "type": "address[]"
-                },
-                {
-                  "internalType": "uint256[]",
-                  "name": "values",
-                  "type": "uint256[]"
-                },
-                {
-                  "internalType": "string[]",
-                  "name": "signatures",
-                  "type": "string[]"
-                },
-                {
-                  "internalType": "bytes[]",
-                  "name": "calldatas",
-                  "type": "bytes[]"
-                },
-                {
-                  "internalType": "uint256",
-                  "name": "startBlock",
-                  "type": "uint256"
-                },
-                {
-                  "internalType": "uint256",
-                  "name": "endBlock",
-                  "type": "uint256"
-                },
-                {
-                  "internalType": "uint256",
-                  "name": "forVotes",
-                  "type": "uint256"
-                },
-                {
-                  "internalType": "uint256",
-                  "name": "againstVotes",
-                  "type": "uint256"
-                },
-                {
-                  "internalType": "bool",
-                  "name": "canceled",
-                  "type": "bool"
-                },
-                {
-                  "internalType": "bool",
-                  "name": "executed",
-                  "type": "bool"
-                }
-              ],
-              "internalType": "struct VenusLens.GovProposal[]",
-              "name": "",
-              "type": "tuple[]"
-            }
-          ],
-          "payable": false,
-          "stateMutability": "view",
-          "type": "function"
-        },
-        {
-          "constant": true,
-          "inputs": [
-            {
-              "internalType": "contract GovernorAlpha",
-              "name": "governor",
-              "type": "address"
-            },
-            {
-              "internalType": "address",
-              "name": "voter",
-              "type": "address"
-            },
-            {
-              "internalType": "uint256[]",
-              "name": "proposalIds",
-              "type": "uint256[]"
-            }
-          ],
-          "name": "getGovReceipts",
-          "outputs": [
-            {
-              "components": [
-                {
-                  "internalType": "uint256",
-                  "name": "proposalId",
-                  "type": "uint256"
-                },
-                {
-                  "internalType": "bool",
-                  "name": "hasVoted",
-                  "type": "bool"
-                },
-                {
-                  "internalType": "bool",
-                  "name": "support",
-                  "type": "bool"
-                },
-                {
-                  "internalType": "uint96",
-                  "name": "votes",
-                  "type": "uint96"
-                }
-              ],
-              "internalType": "struct VenusLens.GovReceipt[]",
-              "name": "",
-              "type": "tuple[]"
-            }
-          ],
-          "payable": false,
-          "stateMutability": "view",
           "type": "function"
         },
         {
@@ -49078,6 +48947,11 @@
                   "internalType": "uint256",
                   "name": "dailyBorrowXvs",
                   "type": "uint256"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "pausedActions",
+                  "type": "uint256"
                 }
               ],
               "internalType": "struct VenusLens.VTokenMetadata",
@@ -49190,6 +49064,11 @@
                 {
                   "internalType": "uint256",
                   "name": "dailyBorrowXvs",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "pausedActions",
                   "type": "uint256"
                 }
               ],
