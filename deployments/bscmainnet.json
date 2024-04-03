@@ -35605,7 +35605,7 @@
       ]
     },
     "TokenRedeemer": {
-      "address": "0x67B10f3BC6B141D67c598C73CEe45E6635292Acd",
+      "address": "0xd039B647603219D6D39C051c25f945c0E53d75F3",
       "abi": [
         {
           "inputs": [
@@ -35613,10 +35613,36 @@
               "internalType": "address",
               "name": "owner_",
               "type": "address"
+            },
+            {
+              "internalType": "contract IVBNB",
+              "name": "vBNB",
+              "type": "address"
             }
           ],
           "stateMutability": "nonpayable",
           "type": "constructor"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "errCode",
+              "type": "uint256"
+            }
+          ],
+          "name": "AccrueInterestFailed",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "NativeTokenTransferFailed",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "NativeTransferFailed",
+          "type": "error"
         },
         {
           "inputs": [
@@ -35685,6 +35711,19 @@
         },
         {
           "inputs": [],
+          "name": "VBNB",
+          "outputs": [
+            {
+              "internalType": "contract IVBNB",
+              "name": "",
+              "type": "address"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
           "name": "acceptOwnership",
           "outputs": [],
           "stateMutability": "nonpayable",
@@ -35719,7 +35758,30 @@
         {
           "inputs": [
             {
-              "internalType": "contract IVBep20",
+              "internalType": "contract IVToken",
+              "name": "vToken",
+              "type": "address"
+            },
+            {
+              "internalType": "address[]",
+              "name": "borrowers",
+              "type": "address[]"
+            },
+            {
+              "internalType": "address",
+              "name": "receiver",
+              "type": "address"
+            }
+          ],
+          "name": "redeemAndBatchRepay",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "contract IVToken",
               "name": "vToken",
               "type": "address"
             },
@@ -35737,7 +35799,7 @@
         {
           "inputs": [
             {
-              "internalType": "contract IVBep20",
+              "internalType": "contract IVToken",
               "name": "vToken",
               "type": "address"
             },
@@ -35772,7 +35834,7 @@
         {
           "inputs": [
             {
-              "internalType": "contract IERC20",
+              "internalType": "address",
               "name": "token",
               "type": "address"
             },
@@ -35799,6 +35861,10 @@
           "outputs": [],
           "stateMutability": "nonpayable",
           "type": "function"
+        },
+        {
+          "stateMutability": "payable",
+          "type": "receive"
         }
       ]
     },
