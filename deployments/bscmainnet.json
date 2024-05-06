@@ -36609,7 +36609,7 @@
       ]
     },
     "TokenRedeemer": {
-      "address": "0xd039B647603219D6D39C051c25f945c0E53d75F3",
+      "address": "0x13fFde8050fa0Ef5A6f3c28B500c9267ec8A2C46",
       "abi": [
         {
           "inputs": [
@@ -36729,6 +36729,29 @@
         {
           "inputs": [],
           "name": "acceptOwnership",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "contract IVAIController",
+              "name": "vaiController",
+              "type": "address"
+            },
+            {
+              "internalType": "address[]",
+              "name": "borrowers",
+              "type": "address[]"
+            },
+            {
+              "internalType": "address",
+              "name": "receiver",
+              "type": "address"
+            }
+          ],
+          "name": "batchRepayVAI",
           "outputs": [],
           "stateMutability": "nonpayable",
           "type": "function"
