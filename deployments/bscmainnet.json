@@ -36609,7 +36609,7 @@
       ]
     },
     "TokenRedeemer": {
-      "address": "0x13fFde8050fa0Ef5A6f3c28B500c9267ec8A2C46",
+      "address": "0x2367bff367Bc4a83A65EEEe3b9E4D834Ff4f637e",
       "abi": [
         {
           "inputs": [
@@ -36847,6 +36847,34 @@
             }
           ],
           "name": "redeemUnderlyingAndRepayBorrowBehalf",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "contract IVToken",
+              "name": "vToken",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "destination",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "amount",
+              "type": "uint256"
+            },
+            {
+              "internalType": "address",
+              "name": "receiver",
+              "type": "address"
+            }
+          ],
+          "name": "redeemUnderlyingAndTransfer",
           "outputs": [],
           "stateMutability": "nonpayable",
           "type": "function"
