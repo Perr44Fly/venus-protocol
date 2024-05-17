@@ -36609,7 +36609,7 @@
       ]
     },
     "TokenRedeemer": {
-      "address": "0x2367bff367Bc4a83A65EEEe3b9E4D834Ff4f637e",
+      "address": "0xC53ffda840B51068C64b2E052a5715043f634bcd",
       "abi": [
         {
           "inputs": [
@@ -36741,9 +36741,21 @@
               "type": "address"
             },
             {
-              "internalType": "address[]",
-              "name": "borrowers",
-              "type": "address[]"
+              "components": [
+                {
+                  "internalType": "address",
+                  "name": "borrower",
+                  "type": "address"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "amount",
+                  "type": "uint256"
+                }
+              ],
+              "internalType": "struct TokenRedeemer.Repayment[]",
+              "name": "requestedRepayments",
+              "type": "tuple[]"
             },
             {
               "internalType": "address",
@@ -36790,9 +36802,21 @@
               "type": "address"
             },
             {
-              "internalType": "address[]",
-              "name": "borrowers",
-              "type": "address[]"
+              "components": [
+                {
+                  "internalType": "address",
+                  "name": "borrower",
+                  "type": "address"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "amount",
+                  "type": "uint256"
+                }
+              ],
+              "internalType": "struct TokenRedeemer.Repayment[]",
+              "name": "requestedRepayments",
+              "type": "tuple[]"
             },
             {
               "internalType": "address",
