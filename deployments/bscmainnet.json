@@ -37362,7 +37362,7 @@
       ]
     },
     "TokenRedeemer": {
-      "address": "0x13fFde8050fa0Ef5A6f3c28B500c9267ec8A2C46",
+      "address": "0xC53ffda840B51068C64b2E052a5715043f634bcd",
       "abi": [
         {
           "inputs": [
@@ -37494,9 +37494,21 @@
               "type": "address"
             },
             {
-              "internalType": "address[]",
-              "name": "borrowers",
-              "type": "address[]"
+              "components": [
+                {
+                  "internalType": "address",
+                  "name": "borrower",
+                  "type": "address"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "amount",
+                  "type": "uint256"
+                }
+              ],
+              "internalType": "struct TokenRedeemer.Repayment[]",
+              "name": "requestedRepayments",
+              "type": "tuple[]"
             },
             {
               "internalType": "address",
@@ -37543,9 +37555,21 @@
               "type": "address"
             },
             {
-              "internalType": "address[]",
-              "name": "borrowers",
-              "type": "address[]"
+              "components": [
+                {
+                  "internalType": "address",
+                  "name": "borrower",
+                  "type": "address"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "amount",
+                  "type": "uint256"
+                }
+              ],
+              "internalType": "struct TokenRedeemer.Repayment[]",
+              "name": "requestedRepayments",
+              "type": "tuple[]"
             },
             {
               "internalType": "address",
@@ -37600,6 +37624,34 @@
             }
           ],
           "name": "redeemUnderlyingAndRepayBorrowBehalf",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "contract IVToken",
+              "name": "vToken",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "destination",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "amount",
+              "type": "uint256"
+            },
+            {
+              "internalType": "address",
+              "name": "receiver",
+              "type": "address"
+            }
+          ],
+          "name": "redeemUnderlyingAndTransfer",
           "outputs": [],
           "stateMutability": "nonpayable",
           "type": "function"
