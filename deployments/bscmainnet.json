@@ -45424,7 +45424,7 @@
       ]
     },
     "VBNBAdmin_Implementation": {
-      "address": "0x8c15384f1346BD977A689C0c51BD369E8d7313cA",
+      "address": "0xaA8D9558d8D45666552a72CECbdd0a746aeaCDc9",
       "abi": [
         {
           "inputs": [
@@ -45689,6 +45689,25 @@
           ],
           "name": "setAccessControlManager",
           "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "address",
+              "name": "newInterestRateModel",
+              "type": "address"
+            }
+          ],
+          "name": "setInterestRateModel",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
           "stateMutability": "nonpayable",
           "type": "function"
         },
