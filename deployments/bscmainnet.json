@@ -6497,549 +6497,7 @@
         }
       ]
     },
-    "InterestRateModelVBNB": {
-      "address": "0x01B1DA0D0e7c92BE46405565e34fc7C23f0a5A2A",
-      "abi": [
-        {
-          "inputs": [
-            {
-              "internalType": "int256",
-              "name": "baseRatePerYear_",
-              "type": "int256"
-            },
-            {
-              "internalType": "int256",
-              "name": "multiplierPerYear_",
-              "type": "int256"
-            },
-            {
-              "internalType": "int256",
-              "name": "kink1_",
-              "type": "int256"
-            },
-            {
-              "internalType": "int256",
-              "name": "multiplier2PerYear_",
-              "type": "int256"
-            },
-            {
-              "internalType": "int256",
-              "name": "baseRate2PerYear_",
-              "type": "int256"
-            },
-            {
-              "internalType": "int256",
-              "name": "kink2_",
-              "type": "int256"
-            },
-            {
-              "internalType": "int256",
-              "name": "jumpMultiplierPerYear_",
-              "type": "int256"
-            }
-          ],
-          "stateMutability": "nonpayable",
-          "type": "constructor"
-        },
-        {
-          "inputs": [],
-          "name": "InvalidKink",
-          "type": "error"
-        },
-        {
-          "inputs": [],
-          "name": "NegativeValueNotAllowed",
-          "type": "error"
-        },
-        {
-          "inputs": [],
-          "name": "BASE_RATE_2_PER_BLOCK",
-          "outputs": [
-            {
-              "internalType": "int256",
-              "name": "",
-              "type": "int256"
-            }
-          ],
-          "stateMutability": "view",
-          "type": "function"
-        },
-        {
-          "inputs": [],
-          "name": "BASE_RATE_PER_BLOCK",
-          "outputs": [
-            {
-              "internalType": "int256",
-              "name": "",
-              "type": "int256"
-            }
-          ],
-          "stateMutability": "view",
-          "type": "function"
-        },
-        {
-          "inputs": [],
-          "name": "BLOCKS_PER_YEAR",
-          "outputs": [
-            {
-              "internalType": "int256",
-              "name": "",
-              "type": "int256"
-            }
-          ],
-          "stateMutability": "view",
-          "type": "function"
-        },
-        {
-          "inputs": [],
-          "name": "JUMP_MULTIPLIER_PER_BLOCK",
-          "outputs": [
-            {
-              "internalType": "int256",
-              "name": "",
-              "type": "int256"
-            }
-          ],
-          "stateMutability": "view",
-          "type": "function"
-        },
-        {
-          "inputs": [],
-          "name": "KINK_1",
-          "outputs": [
-            {
-              "internalType": "int256",
-              "name": "",
-              "type": "int256"
-            }
-          ],
-          "stateMutability": "view",
-          "type": "function"
-        },
-        {
-          "inputs": [],
-          "name": "KINK_2",
-          "outputs": [
-            {
-              "internalType": "int256",
-              "name": "",
-              "type": "int256"
-            }
-          ],
-          "stateMutability": "view",
-          "type": "function"
-        },
-        {
-          "inputs": [],
-          "name": "MULTIPLIER_2_PER_BLOCK",
-          "outputs": [
-            {
-              "internalType": "int256",
-              "name": "",
-              "type": "int256"
-            }
-          ],
-          "stateMutability": "view",
-          "type": "function"
-        },
-        {
-          "inputs": [],
-          "name": "MULTIPLIER_PER_BLOCK",
-          "outputs": [
-            {
-              "internalType": "int256",
-              "name": "",
-              "type": "int256"
-            }
-          ],
-          "stateMutability": "view",
-          "type": "function"
-        },
-        {
-          "inputs": [],
-          "name": "RATE_1",
-          "outputs": [
-            {
-              "internalType": "int256",
-              "name": "",
-              "type": "int256"
-            }
-          ],
-          "stateMutability": "view",
-          "type": "function"
-        },
-        {
-          "inputs": [],
-          "name": "RATE_2",
-          "outputs": [
-            {
-              "internalType": "int256",
-              "name": "",
-              "type": "int256"
-            }
-          ],
-          "stateMutability": "view",
-          "type": "function"
-        },
-        {
-          "inputs": [
-            {
-              "internalType": "uint256",
-              "name": "cash",
-              "type": "uint256"
-            },
-            {
-              "internalType": "uint256",
-              "name": "borrows",
-              "type": "uint256"
-            },
-            {
-              "internalType": "uint256",
-              "name": "reserves",
-              "type": "uint256"
-            }
-          ],
-          "name": "getBorrowRate",
-          "outputs": [
-            {
-              "internalType": "uint256",
-              "name": "",
-              "type": "uint256"
-            }
-          ],
-          "stateMutability": "view",
-          "type": "function"
-        },
-        {
-          "inputs": [
-            {
-              "internalType": "uint256",
-              "name": "cash",
-              "type": "uint256"
-            },
-            {
-              "internalType": "uint256",
-              "name": "borrows",
-              "type": "uint256"
-            },
-            {
-              "internalType": "uint256",
-              "name": "reserves",
-              "type": "uint256"
-            },
-            {
-              "internalType": "uint256",
-              "name": "reserveFactorMantissa",
-              "type": "uint256"
-            }
-          ],
-          "name": "getSupplyRate",
-          "outputs": [
-            {
-              "internalType": "uint256",
-              "name": "",
-              "type": "uint256"
-            }
-          ],
-          "stateMutability": "view",
-          "type": "function"
-        },
-        {
-          "inputs": [],
-          "name": "isInterestRateModel",
-          "outputs": [
-            {
-              "internalType": "bool",
-              "name": "",
-              "type": "bool"
-            }
-          ],
-          "stateMutability": "view",
-          "type": "function"
-        },
-        {
-          "inputs": [
-            {
-              "internalType": "uint256",
-              "name": "cash",
-              "type": "uint256"
-            },
-            {
-              "internalType": "uint256",
-              "name": "borrows",
-              "type": "uint256"
-            },
-            {
-              "internalType": "uint256",
-              "name": "reserves",
-              "type": "uint256"
-            }
-          ],
-          "name": "utilizationRate",
-          "outputs": [
-            {
-              "internalType": "uint256",
-              "name": "",
-              "type": "uint256"
-            }
-          ],
-          "stateMutability": "pure",
-          "type": "function"
-        }
-      ]
-    },
-    "InterestRateModelVETH": {
-      "address": "0x3aa125788FC6b9F801772baEa887aA40328015e9",
-      "abi": [
-        {
-          "inputs": [
-            {
-              "internalType": "uint256",
-              "name": "baseRatePerYear",
-              "type": "uint256"
-            },
-            {
-              "internalType": "uint256",
-              "name": "multiplierPerYear",
-              "type": "uint256"
-            },
-            {
-              "internalType": "uint256",
-              "name": "jumpMultiplierPerYear",
-              "type": "uint256"
-            },
-            {
-              "internalType": "uint256",
-              "name": "kink_",
-              "type": "uint256"
-            }
-          ],
-          "payable": false,
-          "stateMutability": "nonpayable",
-          "type": "constructor"
-        },
-        {
-          "anonymous": false,
-          "inputs": [
-            {
-              "indexed": false,
-              "internalType": "uint256",
-              "name": "baseRatePerBlock",
-              "type": "uint256"
-            },
-            {
-              "indexed": false,
-              "internalType": "uint256",
-              "name": "multiplierPerBlock",
-              "type": "uint256"
-            },
-            {
-              "indexed": false,
-              "internalType": "uint256",
-              "name": "jumpMultiplierPerBlock",
-              "type": "uint256"
-            },
-            {
-              "indexed": false,
-              "internalType": "uint256",
-              "name": "kink",
-              "type": "uint256"
-            }
-          ],
-          "name": "NewInterestParams",
-          "type": "event"
-        },
-        {
-          "constant": true,
-          "inputs": [],
-          "name": "baseRatePerBlock",
-          "outputs": [
-            {
-              "internalType": "uint256",
-              "name": "",
-              "type": "uint256"
-            }
-          ],
-          "payable": false,
-          "stateMutability": "view",
-          "type": "function"
-        },
-        {
-          "constant": true,
-          "inputs": [],
-          "name": "blocksPerYear",
-          "outputs": [
-            {
-              "internalType": "uint256",
-              "name": "",
-              "type": "uint256"
-            }
-          ],
-          "payable": false,
-          "stateMutability": "view",
-          "type": "function"
-        },
-        {
-          "constant": true,
-          "inputs": [
-            {
-              "internalType": "uint256",
-              "name": "cash",
-              "type": "uint256"
-            },
-            {
-              "internalType": "uint256",
-              "name": "borrows",
-              "type": "uint256"
-            },
-            {
-              "internalType": "uint256",
-              "name": "reserves",
-              "type": "uint256"
-            }
-          ],
-          "name": "getBorrowRate",
-          "outputs": [
-            {
-              "internalType": "uint256",
-              "name": "",
-              "type": "uint256"
-            }
-          ],
-          "payable": false,
-          "stateMutability": "view",
-          "type": "function"
-        },
-        {
-          "constant": true,
-          "inputs": [
-            {
-              "internalType": "uint256",
-              "name": "cash",
-              "type": "uint256"
-            },
-            {
-              "internalType": "uint256",
-              "name": "borrows",
-              "type": "uint256"
-            },
-            {
-              "internalType": "uint256",
-              "name": "reserves",
-              "type": "uint256"
-            },
-            {
-              "internalType": "uint256",
-              "name": "reserveFactorMantissa",
-              "type": "uint256"
-            }
-          ],
-          "name": "getSupplyRate",
-          "outputs": [
-            {
-              "internalType": "uint256",
-              "name": "",
-              "type": "uint256"
-            }
-          ],
-          "payable": false,
-          "stateMutability": "view",
-          "type": "function"
-        },
-        {
-          "constant": true,
-          "inputs": [],
-          "name": "isInterestRateModel",
-          "outputs": [
-            {
-              "internalType": "bool",
-              "name": "",
-              "type": "bool"
-            }
-          ],
-          "payable": false,
-          "stateMutability": "view",
-          "type": "function"
-        },
-        {
-          "constant": true,
-          "inputs": [],
-          "name": "jumpMultiplierPerBlock",
-          "outputs": [
-            {
-              "internalType": "uint256",
-              "name": "",
-              "type": "uint256"
-            }
-          ],
-          "payable": false,
-          "stateMutability": "view",
-          "type": "function"
-        },
-        {
-          "constant": true,
-          "inputs": [],
-          "name": "kink",
-          "outputs": [
-            {
-              "internalType": "uint256",
-              "name": "",
-              "type": "uint256"
-            }
-          ],
-          "payable": false,
-          "stateMutability": "view",
-          "type": "function"
-        },
-        {
-          "constant": true,
-          "inputs": [],
-          "name": "multiplierPerBlock",
-          "outputs": [
-            {
-              "internalType": "uint256",
-              "name": "",
-              "type": "uint256"
-            }
-          ],
-          "payable": false,
-          "stateMutability": "view",
-          "type": "function"
-        },
-        {
-          "constant": true,
-          "inputs": [
-            {
-              "internalType": "uint256",
-              "name": "cash",
-              "type": "uint256"
-            },
-            {
-              "internalType": "uint256",
-              "name": "borrows",
-              "type": "uint256"
-            },
-            {
-              "internalType": "uint256",
-              "name": "reserves",
-              "type": "uint256"
-            }
-          ],
-          "name": "utilizationRate",
-          "outputs": [
-            {
-              "internalType": "uint256",
-              "name": "",
-              "type": "uint256"
-            }
-          ],
-          "payable": false,
-          "stateMutability": "pure",
-          "type": "function"
-        }
-      ]
-    },
-    "JumpRateModel_base0bps_slope10000bps_jump25000bps_kink8000bps": {
+    "JumpRateModel_base0bps_slope10000bps_jump25000bps_kink8000bps_bpy10512000": {
       "address": "0x9e8fbACBfbD811Fc561af3Af7df8e38dEd4c52F3",
       "abi": [
         {
@@ -7290,7 +6748,7 @@
         }
       ]
     },
-    "JumpRateModel_base0bps_slope10000bps_jump50000bps_kink8000bps": {
+    "JumpRateModel_base0bps_slope10000bps_jump50000bps_kink8000bps_bpy10512000": {
       "address": "0x958F4C84d3ad523Fa9936Dc465A123C7AD43D69B",
       "abi": [
         {
@@ -7541,7 +6999,7 @@
         }
       ]
     },
-    "JumpRateModel_base0bps_slope1000bps_jump20000bps_kink7500bps": {
+    "JumpRateModel_base0bps_slope1000bps_jump20000bps_kink7500bps_bpy10512000": {
       "address": "0x871A82082482657B9df62Dea21509023F28c147C",
       "abi": [
         {
@@ -7792,7 +7250,7 @@
         }
       ]
     },
-    "JumpRateModel_base0bps_slope1000bps_jump25000bps_kink8000bps": {
+    "JumpRateModel_base0bps_slope1000bps_jump25000bps_kink8000bps_bpy10512000": {
       "address": "0x62A8919C4C413fd4F9aef7348540Bc4B1b5CC805",
       "abi": [
         {
@@ -8043,7 +7501,7 @@
         }
       ]
     },
-    "JumpRateModel_base0bps_slope1000bps_jump50000bps_kink8000bps": {
+    "JumpRateModel_base0bps_slope1000bps_jump50000bps_kink8000bps_bpy10512000": {
       "address": "0x05c68eE7c9c66BE3a42476fe3838DE65ddE968f1",
       "abi": [
         {
@@ -8294,7 +7752,7 @@
         }
       ]
     },
-    "JumpRateModel_base0bps_slope1250bps_jump25000bps_kink8000bps": {
+    "JumpRateModel_base0bps_slope1250bps_jump25000bps_kink8000bps_bpy10512000": {
       "address": "0x1485A27D95D3d2878a6641055dD3a643F296CCf6",
       "abi": [
         {
@@ -8545,7 +8003,7 @@
         }
       ]
     },
-    "JumpRateModel_base0bps_slope1250bps_jump50000bps_kink8000bps": {
+    "JumpRateModel_base0bps_slope1250bps_jump50000bps_kink8000bps_bpy10512000": {
       "address": "0x9Fca5d66Cc0DF990080825051E825A8104a7ffA4",
       "abi": [
         {
@@ -8796,7 +8254,7 @@
         }
       ]
     },
-    "JumpRateModel_base0bps_slope1500bps_jump30000bps_kink6000bps": {
+    "JumpRateModel_base0bps_slope1500bps_jump30000bps_kink6000bps_bpy10512000": {
       "address": "0xEa464DfB1B0BB8964c250427bb5B0DD4f315141A",
       "abi": [
         {
@@ -9047,7 +8505,7 @@
         }
       ]
     },
-    "JumpRateModel_base0bps_slope1750bps_jump25000bps_kink8000bps": {
+    "JumpRateModel_base0bps_slope1750bps_jump25000bps_kink8000bps_bpy10512000": {
       "address": "0x0be3ca99FBBE16b86C3b00E2C4c30C3892F31647",
       "abi": [
         {
@@ -9298,7 +8756,7 @@
         }
       ]
     },
-    "JumpRateModel_base0bps_slope2000bps_jump30000bps_kink5000bps": {
+    "JumpRateModel_base0bps_slope2000bps_jump30000bps_kink5000bps_bpy10512000": {
       "address": "0x637e19b6EE87758506d6eA34bF11BE8F43AD8d61",
       "abi": [
         {
@@ -9549,7 +9007,258 @@
         }
       ]
     },
-    "JumpRateModel_base0bps_slope687bps_jump25000bps_kink8000bps": {
+    "JumpRateModel_base0bps_slope300bps_jump45000bps_kink9000bps_bpy10512000": {
+      "address": "0x3aa125788FC6b9F801772baEa887aA40328015e9",
+      "abi": [
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "baseRatePerYear",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "multiplierPerYear",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "jumpMultiplierPerYear",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "kink_",
+              "type": "uint256"
+            }
+          ],
+          "payable": false,
+          "stateMutability": "nonpayable",
+          "type": "constructor"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": false,
+              "internalType": "uint256",
+              "name": "baseRatePerBlock",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "internalType": "uint256",
+              "name": "multiplierPerBlock",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "internalType": "uint256",
+              "name": "jumpMultiplierPerBlock",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "internalType": "uint256",
+              "name": "kink",
+              "type": "uint256"
+            }
+          ],
+          "name": "NewInterestParams",
+          "type": "event"
+        },
+        {
+          "constant": true,
+          "inputs": [],
+          "name": "baseRatePerBlock",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "payable": false,
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "constant": true,
+          "inputs": [],
+          "name": "blocksPerYear",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "payable": false,
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "constant": true,
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "cash",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "borrows",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "reserves",
+              "type": "uint256"
+            }
+          ],
+          "name": "getBorrowRate",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "payable": false,
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "constant": true,
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "cash",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "borrows",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "reserves",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "reserveFactorMantissa",
+              "type": "uint256"
+            }
+          ],
+          "name": "getSupplyRate",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "payable": false,
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "constant": true,
+          "inputs": [],
+          "name": "isInterestRateModel",
+          "outputs": [
+            {
+              "internalType": "bool",
+              "name": "",
+              "type": "bool"
+            }
+          ],
+          "payable": false,
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "constant": true,
+          "inputs": [],
+          "name": "jumpMultiplierPerBlock",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "payable": false,
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "constant": true,
+          "inputs": [],
+          "name": "kink",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "payable": false,
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "constant": true,
+          "inputs": [],
+          "name": "multiplierPerBlock",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "payable": false,
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "constant": true,
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "cash",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "borrows",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "reserves",
+              "type": "uint256"
+            }
+          ],
+          "name": "utilizationRate",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "payable": false,
+          "stateMutability": "pure",
+          "type": "function"
+        }
+      ]
+    },
+    "JumpRateModel_base0bps_slope687bps_jump25000bps_kink8000bps_bpy10512000": {
       "address": "0xB105F9B511836cc7dF9F3dD0Ec4873766b5b6660",
       "abi": [
         {
@@ -9800,7 +9509,7 @@
         }
       ]
     },
-    "JumpRateModel_base0bps_slope750bps_jump50000bps_kink8000bps": {
+    "JumpRateModel_base0bps_slope750bps_jump50000bps_kink8000bps_bpy10512000": {
       "address": "0xdEf4b9462223c9a44E61d217a145063C7836FD7B",
       "abi": [
         {
@@ -10051,7 +9760,7 @@
         }
       ]
     },
-    "JumpRateModel_base0bps_slope750bps_jump5000bps_kink8000bps": {
+    "JumpRateModel_base0bps_slope750bps_jump5000bps_kink8000bps_bpy10512000": {
       "address": "0xF874A969d504e0b1b2021d76A2c438B841124715",
       "abi": [
         {
@@ -10302,7 +10011,7 @@
         }
       ]
     },
-    "JumpRateModel_base0bps_slope875bps_jump25000bps_kink8000bps": {
+    "JumpRateModel_base0bps_slope875bps_jump25000bps_kink8000bps_bpy10512000": {
       "address": "0xBe4609d972FdEBAa9DC870F4A957F40C301bEb1D",
       "abi": [
         {
@@ -10553,7 +10262,7 @@
         }
       ]
     },
-    "JumpRateModel_base0bps_slope875bps_jump50000bps_kink8000bps": {
+    "JumpRateModel_base0bps_slope875bps_jump50000bps_kink8000bps_bpy10512000": {
       "address": "0xE19C14171C2aC6CA63E008133e4B0D8571164BA3",
       "abi": [
         {
@@ -10804,7 +10513,7 @@
         }
       ]
     },
-    "JumpRateModel_base0bps_slope900bps_jump20000bps_kink5000bps": {
+    "JumpRateModel_base0bps_slope900bps_jump20000bps_kink5000bps_bpy10512000": {
       "address": "0xf092558eD27Df036144f6d92cC657BAc9682A324",
       "abi": [
         {
@@ -11055,7 +10764,7 @@
         }
       ]
     },
-    "JumpRateModel_base0bps_slope900bps_jump20000bps_kink7500bps": {
+    "JumpRateModel_base0bps_slope900bps_jump20000bps_kink7500bps_bpy10512000": {
       "address": "0xAA69D9B80B5b303F66227932489669538027783F",
       "abi": [
         {
@@ -11306,7 +11015,7 @@
         }
       ]
     },
-    "JumpRateModel_base0bps_slope900bps_jump35000bps_kink4500bps": {
+    "JumpRateModel_base0bps_slope900bps_jump35000bps_kink4500bps_bpy10512000": {
       "address": "0x77C50b4d5d8b84511a4787aaF5BC22E5A496B1Ef",
       "abi": [
         {
@@ -11557,7 +11266,7 @@
         }
       ]
     },
-    "JumpRateModel_base200bps_slope10000bps_jump30000bps_kink100bps": {
+    "JumpRateModel_base200bps_slope10000bps_jump30000bps_kink100bps_bpy10512000": {
       "address": "0x6b7C3d1ced49604c66e2C8125989E78B1E5356F5",
       "abi": [
         {
@@ -11808,7 +11517,7 @@
         }
       ]
     },
-    "JumpRateModel_base200bps_slope1200bps_jump30000bps_kink6000bps": {
+    "JumpRateModel_base200bps_slope1200bps_jump30000bps_kink6000bps_bpy10512000": {
       "address": "0xda6cdE1F47AE792FA40Aa85C9F6901d5E64a6769",
       "abi": [
         {
@@ -12059,7 +11768,7 @@
         }
       ]
     },
-    "JumpRateModel_base200bps_slope1500bps_jump30000bps_kink6000bps": {
+    "JumpRateModel_base200bps_slope1500bps_jump30000bps_kink6000bps_bpy10512000": {
       "address": "0x32450305D6c692269B3cBf9730d99104f80fce23",
       "abi": [
         {
@@ -12310,7 +12019,7 @@
         }
       ]
     },
-    "JumpRateModel_base200bps_slope2000bps_jump30000bps_kink5000bps": {
+    "JumpRateModel_base200bps_slope2000bps_jump30000bps_kink5000bps_bpy10512000": {
       "address": "0x2dE4739a9C68B02B54C0d8323752551d724b3cc2",
       "abi": [
         {
@@ -12561,7 +12270,7 @@
         }
       ]
     },
-    "JumpRateModel_base5000bps_slope3000bps_jump30000bps_kink6000bps": {
+    "JumpRateModel_base5000bps_slope3000bps_jump30000bps_kink6000bps_bpy10512000": {
       "address": "0x91475A3f288841bce074Ec7edF27ec3fE58e18d1",
       "abi": [
         {
@@ -36773,8 +36482,299 @@
         }
       ]
     },
-    "TwoKinks_base0bps_slope1500bps_kink8000bps_slope29000bps_base20bps_kink29000bps_jump30000bps": {
+    "TwoKinks_base0bps_slope1500bps_kink8000bps_slope29000bps_base20bps_kink29000bps_jump30000bps_bpy10512000": {
       "address": "0x4D712A88Ff15a7147a9966c5ED2ccb392F1760c9",
+      "abi": [
+        {
+          "inputs": [
+            {
+              "internalType": "int256",
+              "name": "baseRatePerYear_",
+              "type": "int256"
+            },
+            {
+              "internalType": "int256",
+              "name": "multiplierPerYear_",
+              "type": "int256"
+            },
+            {
+              "internalType": "int256",
+              "name": "kink1_",
+              "type": "int256"
+            },
+            {
+              "internalType": "int256",
+              "name": "multiplier2PerYear_",
+              "type": "int256"
+            },
+            {
+              "internalType": "int256",
+              "name": "baseRate2PerYear_",
+              "type": "int256"
+            },
+            {
+              "internalType": "int256",
+              "name": "kink2_",
+              "type": "int256"
+            },
+            {
+              "internalType": "int256",
+              "name": "jumpMultiplierPerYear_",
+              "type": "int256"
+            }
+          ],
+          "stateMutability": "nonpayable",
+          "type": "constructor"
+        },
+        {
+          "inputs": [],
+          "name": "InvalidKink",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "NegativeValueNotAllowed",
+          "type": "error"
+        },
+        {
+          "inputs": [],
+          "name": "BASE_RATE_2_PER_BLOCK",
+          "outputs": [
+            {
+              "internalType": "int256",
+              "name": "",
+              "type": "int256"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "BASE_RATE_PER_BLOCK",
+          "outputs": [
+            {
+              "internalType": "int256",
+              "name": "",
+              "type": "int256"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "BLOCKS_PER_YEAR",
+          "outputs": [
+            {
+              "internalType": "int256",
+              "name": "",
+              "type": "int256"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "JUMP_MULTIPLIER_PER_BLOCK",
+          "outputs": [
+            {
+              "internalType": "int256",
+              "name": "",
+              "type": "int256"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "KINK_1",
+          "outputs": [
+            {
+              "internalType": "int256",
+              "name": "",
+              "type": "int256"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "KINK_2",
+          "outputs": [
+            {
+              "internalType": "int256",
+              "name": "",
+              "type": "int256"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "MULTIPLIER_2_PER_BLOCK",
+          "outputs": [
+            {
+              "internalType": "int256",
+              "name": "",
+              "type": "int256"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "MULTIPLIER_PER_BLOCK",
+          "outputs": [
+            {
+              "internalType": "int256",
+              "name": "",
+              "type": "int256"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "RATE_1",
+          "outputs": [
+            {
+              "internalType": "int256",
+              "name": "",
+              "type": "int256"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "RATE_2",
+          "outputs": [
+            {
+              "internalType": "int256",
+              "name": "",
+              "type": "int256"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "cash",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "borrows",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "reserves",
+              "type": "uint256"
+            }
+          ],
+          "name": "getBorrowRate",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "cash",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "borrows",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "reserves",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "reserveFactorMantissa",
+              "type": "uint256"
+            }
+          ],
+          "name": "getSupplyRate",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "isInterestRateModel",
+          "outputs": [
+            {
+              "internalType": "bool",
+              "name": "",
+              "type": "bool"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "internalType": "uint256",
+              "name": "cash",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "borrows",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "reserves",
+              "type": "uint256"
+            }
+          ],
+          "name": "utilizationRate",
+          "outputs": [
+            {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+            }
+          ],
+          "stateMutability": "pure",
+          "type": "function"
+        }
+      ]
+    },
+    "TwoKinks_base0bps_slope350bps_kink8000bps_slope217500bps_base20bps_kink29000bps_jump30000bps_bpy10512000": {
+      "address": "0x01B1DA0D0e7c92BE46405565e34fc7C23f0a5A2A",
       "abi": [
         {
           "inputs": [
@@ -57135,7 +57135,7 @@
         }
       ]
     },
-    "WhitePaperInterestRateModel_base0bps_slope0bps": {
+    "WhitePaperInterestRateModel_base0bps_slope0bps_bpy10512000": {
       "address": "0x93FBc248e83bc8931141ffC7f457EC882595135A",
       "abi": [
         {
@@ -57334,7 +57334,7 @@
         }
       ]
     },
-    "WhitePaperInterestRateModel_base0bps_slope24000bps": {
+    "WhitePaperInterestRateModel_base0bps_slope24000bps_bpy10512000": {
       "address": "0xa166Ca91a570747708a318A771F0C9AB84DD984b",
       "abi": [
         {
@@ -57533,7 +57533,7 @@
         }
       ]
     },
-    "WhitePaperInterestRateModel_base2629bps_slope30000bps": {
+    "WhitePaperInterestRateModel_base2629bps_slope30000bps_bpy10512000": {
       "address": "0xb53504Cb74e395Ec10B9BcEc7089Bdaef1CcA042",
       "abi": [
         {
