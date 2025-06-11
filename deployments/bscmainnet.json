@@ -31121,7 +31121,7 @@
       ]
     },
     "PrimeLiquidityProvider_Implementation": {
-      "address": "0x24b4A647B005291e97AdFf7078b912A39C905091",
+      "address": "0x95DaED37fdD3F557b3A5cCEb7D50Be65b36721DF",
       "abi": [
         {
           "inputs": [
@@ -32127,7 +32127,7 @@
       ]
     },
     "Prime_Implementation": {
-      "address": "0x41F3a1a8000eAc9AD778dEf160C41d8B061965E0",
+      "address": "0x211b1c2C778daeeD39cE0E6a91Edb1d82a20BB2B",
       "abi": [
         {
           "inputs": [
@@ -58139,7 +58139,7 @@
       ]
     },
     "VaiController": {
-      "address": "0xB2bF2332dbbD15c9F9A6415D9D84C317eA6B774C",
+      "address": "0xF1A8B40CA68d08EFfa31a16a83f4fd9b5c174872",
       "abi": [
         {
           "anonymous": false,
